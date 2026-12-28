@@ -1,0 +1,12 @@
+{
+  "collisions": 503475,
+  "rows_at_casualty_grain": 640522,
+  "multi_casualty_events": 93833,
+  "inconsistent_events": 0,
+  "unique_casualties": 640522,
+  "naive_sum": 1060572,
+  "unmatched_collision": 0,
+  "unmatched_time": 0,
+  "unmatched_casualty": 0,
+  "unmatched_vehicle": 0
+}

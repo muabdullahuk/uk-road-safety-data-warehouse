@@ -26,4 +26,4 @@ python study.py /path/to/road_safety_dw.db
 
 ## Provenance and scope
 
-Portfolio adaptation of university work with AI-assisted redevelopment and testing. Source records are omitted. Use only authorised inputs and keep them outside the repository.
+Portfolio adaptation of university work. Source records are omitted. Use only authorised inputs and keep them outside the repository.

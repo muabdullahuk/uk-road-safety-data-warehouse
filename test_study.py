@@ -19,3 +19,14 @@ class Grain(unittest.TestCase):
             self.assertEqual(result['unmatched_vehicle'],1)
             with self.assertRaises(sqlite3.OperationalError):
                 db.execute('DELETE FROM dim_time')
+
+    def test_one_missing_count_in_a_collision(self):
+        from pathlib import Path
+        with sqlite3.connect(':memory:') as db:
+            db.executescript("""
+                CREATE TABLE fact_collisions(collision_index, casualty_id, number_of_casualties);
+                INSERT INTO fact_collisions VALUES (1, 10, 2), (1, 11, NULL);
+            """)
+            sql = Path(__file__).with_name("audit.sql").read_text()
+            db.row_factory = sqlite3.Row
+            self.assertEqual(db.execute(sql).fetchone()["inconsistent_events"], 1)

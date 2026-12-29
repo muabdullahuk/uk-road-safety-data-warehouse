@@ -1,5 +1,7 @@
 # Counting collisions correctly in a casualty-level warehouse
 
+![How a join inflates the casualty count](figure.svg)
+
 A collision can involve several casualties. Summing an event-level casualty count after joining it to each casualty inflated the total by **420,050** in the recovered warehouse.
 
 | Measure | Count |
@@ -14,6 +16,12 @@ A collision can involve several casualties. Summing an event-level casualty coun
 [SQL](audit.sql) groups by collision before comparing recorded counts to observed row counts. [Python](study.py) opens an existing SQLite file in read-only mode, runs the integrity check and tests key membership in four dimensions. No mismatches were detected in this snapshot. Key membership cannot establish that the right vehicle was linked to each casualty. Vehicle references may repeat across collisions.
 
 For event frequency use distinct collision IDs. For individual counts use unique casualty IDs. The [result](results.json) captures an audit of a saved database. Rebuilding from raw files still requires the original collision, vehicle and casualty extracts.
+
+## Choosing a denominator
+
+The repeated sum overstates the distinct casualty count by 65.58%. The audit checks every row for missing counts before comparing group minima and maxima. See the [schema and investigation query](SCHEMA.md) for the join keys and an example of the counting error.
+
+The chart can be regenerated without private records. Install the optional plotting dependency with `python -m pip install matplotlib==3.10.8` and run `python figure.py` from the repository root.
 
 ## Run locally
 

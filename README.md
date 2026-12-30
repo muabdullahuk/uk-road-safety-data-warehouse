@@ -11,6 +11,22 @@ A collision can involve several casualties. Summing an event-level casualty coun
 | Fact rows and distinct casualty IDs | 640,522 |
 | Naive sum of repeated casualty counts | 1,060,572 |
 
+## Reproduce the counting error without the database
+
+A collision involving two casualties contributes two rows, each reporting two casualties. A second collision contributes one row. The repeated totals add to five even though only three people appear.
+
+```sql
+WITH sample(collision_id, casualty_id, reported_total) AS (
+  VALUES ('A', 1, 2), ('A', 2, 2), ('B', 3, 1)
+)
+SELECT COUNT(DISTINCT collision_id) AS collisions,
+       COUNT(DISTINCT casualty_id) AS people,
+       SUM(reported_total) AS repeated_sum
+FROM sample;
+```
+
+Expected output is **2 collisions, 3 people and a repeated sum of 5**. In the full warehouse, the same error adds 420,050 to the true count of 640,522. The [audit query](audit.sql) also flags missing totals and conflicting counts within a collision.
+
 ## Audit design
 
 [SQL](audit.sql) groups by collision before comparing recorded counts to observed row counts. [Python](study.py) opens an existing SQLite file in read-only mode, runs the integrity check and tests key membership in four dimensions. No mismatches were detected in this snapshot. Key membership cannot establish that the right vehicle was linked to each casualty. Vehicle references may repeat across collisions.
